@@ -1,0 +1,16 @@
+node_modules
+dist
+frontend/dist
+.env
+backend/.env
+.env.local
+backend/.env.local
+*.local
+uploads/
+backend/uploads/
+data/
+backend/data/
+.venv/
+backend/.venv/
+__pycache__/
+*.zip

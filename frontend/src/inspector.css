@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #E7E2D8;
+    --bg-surface: #F2EFE9;
+    --bg-surface-elevated: #E5E1D6;
+    --border-color: #D6CFC2;
+    --text-primary: #141923;
+    --text-secondary: #44403C;
+    --accent-gold: #D97706;
+    --btn-primary-bg: #141923;
+    --btn-primary-text: #F2EFE9;
+
+    --dv-bg: var(--bg-canvas);
+    --dv-surface: var(--bg-surface);
+    --dv-surface-elevated: var(--bg-surface-elevated);
+    --dv-border: var(--border-color);
+    --dv-text: var(--text-primary);
+    --dv-muted: var(--text-secondary);
+    --dv-gold: var(--accent-gold);
+    --dv-gold-hover: #B45309;
+    --dv-emerald: #10B981;
+    --dv-burgundy: #E11D48;
+  }
+
+  .dark {
+    --bg-canvas: #090C12;
+    --bg-surface: #111622;
+    --bg-surface-elevated: #182030;
+    --border-color: #222C40;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --accent-gold: #EAB308;
+    --btn-primary-bg: #EAB308;
+    --btn-primary-text: #090C12;
+
+    --dv-bg: var(--bg-canvas);
+    --dv-surface: var(--bg-surface);
+    --dv-surface-elevated: var(--bg-surface-elevated);
+    --dv-border: var(--border-color);
+    --dv-text: var(--text-primary);
+    --dv-muted: var(--text-secondary);
+    --dv-gold: var(--accent-gold);
+    --dv-gold-hover: #FBBF24;
+    --dv-emerald: #10B981;
+    --dv-burgundy: #E11D48;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .font-serif-display {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+[data-theme="light"] .hero-photo,
+[data-theme="light"] .section-photo {
+  filter: brightness(1.14) contrast(1.08) saturate(1.15);
+}
+
+/* Custom sleek scrollbars matching Obsidian & Gold */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.45);
+}
+
+@keyframes dv-conveyor-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-48px, 0, 0);
+  }
+}
+
+@keyframes dv-laser-sweep {
+  0%,
+  100% {
+    transform: translate3d(0, 8%, 0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(0, 88%, 0);
+    opacity: 1;
+  }
+}
+
+.dv-conveyor-track {
+  animation: dv-conveyor-scroll 0.9s linear infinite;
+  will-change: transform;
+}
+
+.dv-laser-line {
+  animation: dv-laser-sweep 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-conveyor-track,
+  .dv-laser-line {
+    animation: none;
+  }
+}
+

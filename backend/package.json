@@ -1,0 +1,12 @@
+{
+  "name": "defectvision-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "tsx server.ts",
+    "dev": "tsx server.ts",
+    "server": "tsx server.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.server.json"
+  }
+}
