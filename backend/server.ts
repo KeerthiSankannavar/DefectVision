@@ -1301,8 +1301,8 @@ async function startServer() {
       app.use(express.static(publicDir));
     }
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    app.get('/{*splat}', (_req, res) => {
+    res.sendFile(path.join(distDir, 'index.html'));
     });
   }
 
